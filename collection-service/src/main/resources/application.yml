@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: collection-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pokemon_collection
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+discovery:
+  service:
+    url: http://localhost:8080
+
+trainer:
+  max-pokemon: 6
+
+logging:
+  level:
+    com.pokemon: DEBUG
+    org.springframework.web: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

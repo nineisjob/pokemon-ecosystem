@@ -1,0 +1,45 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: discovery-service
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+  cache:
+    type: redis
+    redis:
+      time-to-live: 86400000
+      cache-null-values: false
+
+pokeapi:
+  base-url: https://pokeapi.co/api/v2
+  timeout: 5000ms
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      pokeapi:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10000
+        permittedNumberOfCallsInHalfOpenState: 3
+  retry:
+    instances:
+      pokeapi:
+        maxAttempts: 3
+        waitDuration: 1000ms
+
+logging:
+  level:
+    com.pokemon: DEBUG
+    org.springframework.web: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

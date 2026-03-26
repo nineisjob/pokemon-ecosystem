@@ -1,0 +1,53 @@
+package com.pokemon.domain.strategy;
+
+import org.springframework.stereotype.Component;
+
+import java.util.Map;
+
+@Component
+public class TypeEffectivenessStrategyImpl implements TypeEffectivenessStrategy {
+
+    private final Map<String, Map<String, Double>> typeChart;
+
+    public TypeEffectivenessStrategyImpl() {
+        this.typeChart = initializeTypeChart();
+    }
+
+    private Map<String, Map<String, Double>> initializeTypeChart() {
+        return Map.ofEntries(
+            Map.entry("normal", Map.of("rock", 0.5, "ghost", 0.0, "steel", 0.5)),
+            Map.entry("fire", Map.of("fire", 0.5, "water", 0.5, "grass", 2.0, "ice", 2.0, "bug", 2.0, "rock", 0.5, "dragon", 0.5, "steel", 2.0)),
+            Map.entry("water", Map.of("fire", 2.0, "water", 0.5, "grass", 0.5, "ground", 2.0, "rock", 2.0, "dragon", 0.5)),
+            Map.entry("electric", Map.of("water", 2.0, "electric", 0.5, "grass", 0.5, "ground", 0.0, "flying", 2.0, "dragon", 0.5)),
+            Map.entry("grass", Map.of("fire", 0.5, "water", 2.0, "grass", 0.5, "poison", 0.5, "flying", 0.5, "bug", 0.5, "rock", 2.0, "dragon", 0.5, "steel", 0.5, "ground", 2.0)),
+            Map.entry("ice", Map.of("fire", 0.5, "water", 0.5, "grass", 2.0, "ice", 0.5, "ground", 2.0, "flying", 2.0, "dragon", 2.0, "steel", 0.5)),
+            Map.entry("fighting", Map.of("normal", 2.0, "ice", 2.0, "poison", 0.5, "flying", 0.5, "psychic", 0.5, "bug", 0.5, "rock", 2.0, "ghost", 0.0, "dark", 2.0, "steel", 2.0, "fairy", 0.5)),
+            Map.entry("poison", Map.of("grass", 2.0, "poison", 0.5, "ground", 0.5, "rock", 0.5, "ghost", 0.5, "steel", 0.0, "fairy", 2.0)),
+            Map.entry("ground", Map.of("fire", 2.0, "grass", 0.5, "electric", 2.0, "flying", 0.0, "bug", 0.5, "rock", 2.0, "steel", 2.0)),
+            Map.entry("flying", Map.of("electric", 0.5, "grass", 2.0, "fighting", 2.0, "bug", 2.0, "rock", 0.5, "steel", 0.5)),
+            Map.entry("psychic", Map.of("fighting", 2.0, "poison", 2.0, "psychic", 0.5, "dark", 0.0, "steel", 0.5)),
+            Map.entry("bug", Map.of("fire", 0.5, "grass", 2.0, "fighting", 0.5, "poison", 0.5, "flying", 0.5, "psychic", 2.0, "ghost", 0.5, "dark", 2.0, "steel", 0.5, "fairy", 0.5)),
+            Map.entry("rock", Map.of("fire", 2.0, "ice", 2.0, "fighting", 0.5, "ground", 0.5, "flying", 2.0, "bug", 2.0, "steel", 0.5)),
+            Map.entry("ghost", Map.of("normal", 0.0, "psychic", 2.0, "ghost", 2.0, "dark", 0.5)),
+            Map.entry("dragon", Map.of("steel", 0.5, "dragon", 2.0, "fairy", 0.0)),
+            Map.entry("dark", Map.of("fighting", 0.5, "psychic", 2.0, "ghost", 2.0, "dark", 0.5, "fairy", 0.5)),
+            Map.entry("steel", Map.of("fire", 0.5, "water", 0.5, "electric", 0.5, "ice", 2.0, "rock", 2.0, "steel", 0.5, "fairy", 2.0)),
+            Map.entry("fairy", Map.of("fire", 0.5, "fighting", 2.0, "poison", 0.5, "dragon", 2.0, "dark", 2.0, "steel", 0.5))
+        );
+    }
+
+    @Override
+    public double calculateEffectiveness(String attackType, String defenseType) {
+        if (attackType == null || defenseType == null) {
+            return 1.0;
+        }
+
+        Map<String, Double> attackerChart = typeChart.get(attackType.toLowerCase());
+        if (attackerChart == null) {
+            return 1.0;
+        }
+
+        Double effectiveness = attackerChart.get(defenseType.toLowerCase());
+        return effectiveness != null ? effectiveness : 1.0;
+    }
+}
